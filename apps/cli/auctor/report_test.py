@@ -19,6 +19,7 @@ def _employee(name: str, day: date, ins: int, dels: int, commits: int = 1, merge
 
 
 def test_summary_empty_mentions_window():
+    """Tests that an empty stats dict renders a 'No commits' message with the window dates."""
     out = render_summary({}, _window())
     assert "No commits" in out
     assert "2026-04-05" in out
@@ -27,6 +28,7 @@ def test_summary_empty_mentions_window():
 
 
 def test_summary_lists_each_engineer():
+    """Tests that the text summary includes every engineer name, header, and totals row."""
     stats = {
         "Alice": _employee("Alice", date(2026, 4, 10), 100, 10, commits=2),
         "Bob": _employee("Bob", date(2026, 4, 10), 5, 0, commits=1),
@@ -39,6 +41,7 @@ def test_summary_lists_each_engineer():
 
 
 def test_summary_sorts_by_total_loc_descending():
+    """Tests that engineers are sorted by total LOC with highest first."""
     stats = {
         "Small": _employee("Small", date(2026, 4, 10), 1, 0),
         "Big": _employee("Big", date(2026, 4, 10), 500, 0),
@@ -48,6 +51,7 @@ def test_summary_sorts_by_total_loc_descending():
 
 
 def test_summary_totals_row_sums_everyone():
+    """Tests that the TOTAL row sums commits, insertions, and deletions across all engineers."""
     stats = {
         "Alice": _employee("Alice", date(2026, 4, 10), 100, 10, commits=2, merges=1),
         "Bob": _employee("Bob", date(2026, 4, 10), 50, 5, commits=1),
@@ -60,6 +64,7 @@ def test_summary_totals_row_sums_everyone():
 
 
 def test_render_json_structure():
+    """Tests that render_json produces correct window, engineer fields, active_days, and totals."""
     stats = {
         "Alice": _employee("Alice", date(2026, 4, 10), 100, 10, commits=2, merges=1),
         "Bob": _employee("Bob", date(2026, 4, 10), 50, 5, commits=1),
@@ -82,6 +87,7 @@ def test_render_json_structure():
 
 
 def test_render_json_empty():
+    """Tests that render_json with no engineers returns empty lists and zero totals."""
     result = render_json({}, _window())
     assert result["engineers"] == []
     assert result["totals"]["commits"] == 0
@@ -96,6 +102,7 @@ def _commit(author: str, day, repo: str, ins: int, dels: int, subject: str = "te
 
 
 def test_render_detail_groups_by_engineer():
+    """Tests that detail view groups commits by engineer and shows subjects and repos."""
     commits = [
         _commit("Alice", date(2026, 4, 10), "repo-a", 50, 5, "feat: add login"),
         _commit("Bob", date(2026, 4, 10), "repo-b", 10, 0, "fix: typo"),
@@ -113,6 +120,7 @@ def test_render_detail_groups_by_engineer():
 
 
 def test_render_compare_shows_deltas():
+    """Tests that compare view shows percentage deltas between current and previous period."""
     prev_w = TimeWindow(start=date(2026, 3, 29), end=date(2026, 4, 4))
     cur_stats = {
         "Alice": _employee("Alice", date(2026, 4, 10), 200, 20, commits=5),
@@ -127,6 +135,7 @@ def test_render_compare_shows_deltas():
 
 
 def test_render_compare_new_engineer():
+    """Tests that compare view shows 'new' for engineers absent in the previous period."""
     prev_w = TimeWindow(start=date(2026, 3, 29), end=date(2026, 4, 4))
     cur_stats = {"Bob": _employee("Bob", date(2026, 4, 10), 50, 0, commits=1)}
     out = render_compare(cur_stats, {}, _window(), prev_w)
@@ -135,6 +144,7 @@ def test_render_compare_new_engineer():
 
 
 def test_render_json_with_detail():
+    """Tests that render_json includes commits_detail with subject and repo when commits are passed."""
     commits = [
         _commit("Alice", date(2026, 4, 10), "repo-a", 50, 5, "feat: login"),
     ]

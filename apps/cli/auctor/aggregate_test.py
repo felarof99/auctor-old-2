@@ -19,6 +19,7 @@ def _commit(author: str, day: date, ins: int, dels: int, is_merge: bool = False)
 
 
 def test_aggregate_groups_by_author():
+    """Tests that commits from different authors are grouped into separate EmployeeStats entries."""
     commits = [
         _commit("Alice", date(2026, 4, 10), 10, 2),
         _commit("Alice", date(2026, 4, 11), 5, 1),
@@ -34,6 +35,7 @@ def test_aggregate_groups_by_author():
 
 
 def test_aggregate_buckets_by_day():
+    """Tests that commits on the same day are bucketed into a single DailyStats entry."""
     commits = [
         _commit("Alice", date(2026, 4, 10), 10, 0),
         _commit("Alice", date(2026, 4, 10), 3, 1),
@@ -52,6 +54,7 @@ def test_aggregate_buckets_by_day():
 
 
 def test_aggregate_counts_merges_separately():
+    """Tests that merge commits increment both total_commits and total_merges."""
     commits = [
         _commit("Alice", date(2026, 4, 10), 0, 0, is_merge=True),
         _commit("Alice", date(2026, 4, 10), 5, 0),
@@ -62,10 +65,12 @@ def test_aggregate_counts_merges_separately():
 
 
 def test_empty_commits_returns_empty_dict():
+    """Tests that aggregating an empty commit list returns an empty dict."""
     assert aggregate([]) == {}
 
 
 def test_series_zero_fills_missing_days():
+    """Tests that series() returns zero for days with no commits."""
     commits = [_commit("Alice", date(2026, 4, 10), 5, 0)]
     result = aggregate(commits)
     series = result["Alice"].series(
@@ -75,6 +80,7 @@ def test_series_zero_fills_missing_days():
 
 
 def test_repo_breakdown():
+    """Tests that commits from different repos are tracked in separate RepoStats entries."""
     commits = [
         _commit("Alice", date(2026, 4, 10), 10, 2),
         Commit(repo="other-repo", sha="y", author_name="Alice",
@@ -91,6 +97,7 @@ def test_repo_breakdown():
 
 
 def test_active_days_and_averages():
+    """Tests that active_days counts days with commits and averages divide by active days."""
     commits = [
         _commit("Alice", date(2026, 4, 10), 10, 2),
         _commit("Alice", date(2026, 4, 10), 8, 0),
@@ -104,6 +111,7 @@ def test_active_days_and_averages():
 
 
 def test_work_type_tracking():
+    """Tests that commits are classified into feature/bug/ktlo TypeStats based on subject prefix."""
     commits = [
         Commit(repo="r", sha="a", author_name="Alice", author_email="a@x.com",
                committed_at=date(2026, 4, 10), subject="feat: login",

@@ -84,6 +84,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Save the report snapshot to SQLite (~/.auctor/auctor.db).",
     )
     p.add_argument(
+        "--trend",
+        type=int,
+        metavar="WEEKS",
+        help="Show week-over-week velocity trends from stored snapshots (e.g. --trend 4).",
+    )
+    p.add_argument(
         "--output",
         "-o",
         type=Path,
@@ -161,6 +167,35 @@ def run(argv: list[str] | None = None) -> int:
         )
         prev_stats = aggregate(prev_commits)
 
+    if args.trend:
+        from auctor.store import list_snapshots, load_snapshot
+        snaps = list_snapshots(limit=args.trend)
+        if not snaps:
+            print("No stored snapshots. Run with --store first.", file=sys.stderr)
+            return 2
+        lines = ["", f"  auctor — velocity trend ({len(snaps)} snapshots)", ""]
+        for snap_meta in reversed(snaps):
+            payload = load_snapshot(snap_meta["id"])
+            if not payload:
+                continue
+            w = payload.get("window", {})
+            totals = payload.get("totals", {})
+            engineers = payload.get("engineers", [])
+            eng_summary = ", ".join(
+                f"{e['name']}:{e.get('loc', 0)}" for e in engineers[:5]
+            )
+            lines.append(
+                f"  {w.get('start','')} → {w.get('end','')}  "
+                f"commits={totals.get('commits',0):>4}  "
+                f"LOC={totals.get('loc',0):>6}  "
+                f"score={totals.get('score',0):>6.1f}  "
+                f"[{eng_summary}]"
+            )
+        lines.append("")
+        text = "\n".join(lines)
+        print(text)
+        return 0
+
     if args.json_output:
         payload = render_json(stats, window, all_commits if args.detail else None)
         if args.compare and prev_stats is not None:
@@ -176,6 +211,12 @@ def run(argv: list[str] | None = None) -> int:
         text = render_detail(stats, window, all_commits)
     else:
         text = render_summary(stats, window)
+
+    if args.store:
+        from auctor.store import save_snapshot
+        payload = render_json(stats, window)
+        snap_id = save_snapshot(payload)
+        print(f"Snapshot #{snap_id} saved to ~/.auctor/auctor.db", file=sys.stderr)
 
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
