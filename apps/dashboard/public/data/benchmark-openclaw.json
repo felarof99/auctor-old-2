@@ -1,0 +1,1094 @@
+{
+  "generated_at": "2026-04-11T22:15:49",
+  "window": {
+    "start": "2026-04-05",
+    "end": "2026-04-11",
+    "days": 7
+  },
+  "engineers": [
+    {
+      "name": "Vincent Koc",
+      "commits": 82,
+      "merges": 0,
+      "insertions": 2599828,
+      "deletions": 5137,
+      "net_loc": 2594691,
+      "loc": 2604965,
+      "score": 10.1481,
+      "active_days": 1,
+      "avg_loc_per_day": 2604965.0,
+      "avg_commits_per_day": 82.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 82,
+          "insertions": 2599828,
+          "deletions": 5137,
+          "loc": 2604965
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 30,
+          "loc": 2596445,
+          "insertions": 2596190,
+          "deletions": 255
+        },
+        "feature": {
+          "commits": 1,
+          "loc": 1062,
+          "insertions": 824,
+          "deletions": 238
+        },
+        "ktlo": {
+          "commits": 51,
+          "loc": 7458,
+          "insertions": 2814,
+          "deletions": 4644
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Tak Hoffman",
+      "commits": 7,
+      "merges": 0,
+      "insertions": 1790,
+      "deletions": 139,
+      "net_loc": 1651,
+      "loc": 1929,
+      "score": 2.5802,
+      "active_days": 1,
+      "avg_loc_per_day": 1929.0,
+      "avg_commits_per_day": 7.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 7,
+          "insertions": 1790,
+          "deletions": 139,
+          "loc": 1929
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 3,
+          "loc": 881,
+          "insertions": 818,
+          "deletions": 63
+        },
+        "feature": {
+          "commits": 3,
+          "loc": 1042,
+          "insertions": 969,
+          "deletions": 73
+        },
+        "ktlo": {
+          "commits": 1,
+          "loc": 6,
+          "insertions": 3,
+          "deletions": 3
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 7,
+          "merges": 0,
+          "insertions": 1790,
+          "deletions": 139,
+          "loc": 1929,
+          "score": 2.5802
+        }
+      ]
+    },
+    {
+      "name": "Peter Steinberger",
+      "commits": 2,
+      "merges": 0,
+      "insertions": 540,
+      "deletions": 95,
+      "net_loc": 445,
+      "loc": 635,
+      "score": 0.6667,
+      "active_days": 1,
+      "avg_loc_per_day": 635.0,
+      "avg_commits_per_day": 2.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 2,
+          "insertions": 540,
+          "deletions": 95,
+          "loc": 635
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 1,
+          "loc": 341,
+          "insertions": 259,
+          "deletions": 82
+        },
+        "ktlo": {
+          "commits": 1,
+          "loc": 294,
+          "insertions": 281,
+          "deletions": 13
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 2,
+          "merges": 0,
+          "insertions": 540,
+          "deletions": 95,
+          "loc": 635,
+          "score": 0.6667
+        }
+      ]
+    },
+    {
+      "name": "shad0wca7",
+      "commits": 1,
+      "merges": 0,
+      "insertions": 531,
+      "deletions": 8,
+      "net_loc": 523,
+      "loc": 539,
+      "score": 0.5556,
+      "active_days": 1,
+      "avg_loc_per_day": 539.0,
+      "avg_commits_per_day": 1.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 1,
+          "insertions": 531,
+          "deletions": 8,
+          "loc": 539
+        }
+      ],
+      "by_type": {
+        "feature": {
+          "commits": 1,
+          "loc": 539,
+          "insertions": 531,
+          "deletions": 8
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 1,
+          "merges": 0,
+          "insertions": 531,
+          "deletions": 8,
+          "loc": 539,
+          "score": 0.5556
+        }
+      ]
+    },
+    {
+      "name": "sudie-codes",
+      "commits": 2,
+      "merges": 0,
+      "insertions": 346,
+      "deletions": 100,
+      "net_loc": 246,
+      "loc": 446,
+      "score": 0.7407,
+      "active_days": 1,
+      "avg_loc_per_day": 446.0,
+      "avg_commits_per_day": 2.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 2,
+          "insertions": 346,
+          "deletions": 100,
+          "loc": 446
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 2,
+          "loc": 446,
+          "insertions": 346,
+          "deletions": 100
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 2,
+          "merges": 0,
+          "insertions": 346,
+          "deletions": 100,
+          "loc": 446,
+          "score": 0.7407
+        }
+      ]
+    },
+    {
+      "name": "Neerav Makwana",
+      "commits": 1,
+      "merges": 0,
+      "insertions": 210,
+      "deletions": 1,
+      "net_loc": 209,
+      "loc": 211,
+      "score": 0.5556,
+      "active_days": 1,
+      "avg_loc_per_day": 211.0,
+      "avg_commits_per_day": 1.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 1,
+          "insertions": 210,
+          "deletions": 1,
+          "loc": 211
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 1,
+          "loc": 211,
+          "insertions": 210,
+          "deletions": 1
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Ted Li",
+      "commits": 1,
+      "merges": 0,
+      "insertions": 106,
+      "deletions": 6,
+      "net_loc": 100,
+      "loc": 112,
+      "score": 0.3086,
+      "active_days": 1,
+      "avg_loc_per_day": 112.0,
+      "avg_commits_per_day": 1.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 1,
+          "insertions": 106,
+          "deletions": 6,
+          "loc": 112
+        }
+      ],
+      "by_type": {
+        "feature": {
+          "commits": 1,
+          "loc": 112,
+          "insertions": 106,
+          "deletions": 6
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 1,
+          "merges": 0,
+          "insertions": 106,
+          "deletions": 6,
+          "loc": 112,
+          "score": 0.3086
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "name": "hcl",
+      "commits": 1,
+      "merges": 0,
+      "insertions": 57,
+      "deletions": 6,
+      "net_loc": 51,
+      "loc": 63,
+      "score": 0.3086,
+      "active_days": 1,
+      "avg_loc_per_day": 63.0,
+      "avg_commits_per_day": 1.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 1,
+          "insertions": 57,
+          "deletions": 6,
+          "loc": 63
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 1,
+          "loc": 63,
+          "insertions": 57,
+          "deletions": 6
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Neelabh Kumar",
+      "commits": 1,
+      "merges": 0,
+      "insertions": 54,
+      "deletions": 1,
+      "net_loc": 53,
+      "loc": 55,
+      "score": 0.3086,
+      "active_days": 1,
+      "avg_loc_per_day": 55.0,
+      "avg_commits_per_day": 1.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 1,
+          "insertions": 54,
+          "deletions": 1,
+          "loc": 55
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 1,
+          "loc": 55,
+          "insertions": 54,
+          "deletions": 1
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 1,
+          "merges": 0,
+          "insertions": 54,
+          "deletions": 1,
+          "loc": 55,
+          "score": 0.3086
+        }
+      ]
+    },
+    {
+      "name": "Ayaan Zaidi",
+      "commits": 1,
+      "merges": 0,
+      "insertions": 0,
+      "deletions": 15,
+      "net_loc": -15,
+      "loc": 15,
+      "score": 0.2593,
+      "active_days": 1,
+      "avg_loc_per_day": 15.0,
+      "avg_commits_per_day": 1.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 1,
+          "insertions": 0,
+          "deletions": 15,
+          "loc": 15
+        }
+      ],
+      "by_type": {
+        "feature": {
+          "commits": 1,
+          "loc": 15,
+          "insertions": 0,
+          "deletions": 15
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "name": "B.K.",
+      "commits": 1,
+      "merges": 0,
+      "insertions": 12,
+      "deletions": 0,
+      "net_loc": 12,
+      "loc": 12,
+      "score": 0.1852,
+      "active_days": 1,
+      "avg_loc_per_day": 12.0,
+      "avg_commits_per_day": 1.0,
+      "repos": [
+        {
+          "repo": "benchmark-openclaw",
+          "commits": 1,
+          "insertions": 12,
+          "deletions": 0,
+          "loc": 12
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 1,
+          "loc": 12,
+          "insertions": 12,
+          "deletions": 0
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "commits": 100,
+    "merges": 0,
+    "insertions": 2603474,
+    "deletions": 5508,
+    "net_loc": 2597966,
+    "loc": 2608982,
+    "score": 16.6173
+  }
+}

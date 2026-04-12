@@ -404,21 +404,27 @@ function Legend({ engineers }: { engineers: Engineer[] }) {
   )
 }
 
-function BenchmarkCard({
+type BenchmarkEntry = { name: string; data: AuctorData }
+
+function BenchmarkSection({
   team,
-  benchmark,
+  benchmarks,
 }: {
   team: AuctorData
-  benchmark: AuctorData
+  benchmarks: BenchmarkEntry[]
 }) {
+  const [activeIdx, setActiveIdx] = useState(0)
+  const bench = benchmarks[activeIdx]
+  if (!bench) return null
+
   const teamAvg =
     team.engineers.length > 0 ? team.totals.score / team.engineers.length : 0
   const benchAvg =
-    benchmark.engineers.length > 0
-      ? benchmark.totals.score / benchmark.engineers.length
+    bench.data.engineers.length > 0
+      ? bench.data.totals.score / bench.data.engineers.length
       : 0
   const maxAvg = Math.max(teamAvg, benchAvg, 0.01)
-  const top10 = benchmark.engineers
+  const top10 = bench.data.engineers
     .slice()
     .sort((a, b) => b.score - a.score)
     .slice(0, 10)
@@ -433,15 +439,36 @@ function BenchmarkCard({
               Benchmark Comparison
             </CardTitle>
             <CardDescription>
-              Your team vs reference repo ({benchmark.window.days}d window)
+              Your team vs reference repos ({bench.data.window.days}d window)
             </CardDescription>
           </div>
           <Badge variant="outline" className="text-xs">
-            {benchmark.engineers.length} contributors
+            {bench.data.engineers.length} contributors
           </Badge>
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
+        {/* Tab switcher */}
+        {benchmarks.length > 1 ? (
+          <div className="flex gap-1 rounded-lg bg-secondary p-1">
+            {benchmarks.map((b, i) => (
+              <button
+                key={b.name}
+                type="button"
+                onClick={() => setActiveIdx(i)}
+                className={cn(
+                  'rounded-md px-3 py-1.5 font-medium text-sm transition-colors',
+                  i === activeIdx
+                    ? 'bg-background text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {b.name}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         {/* Avg score comparison */}
         <div className="flex flex-col gap-2">
           <p className="font-medium text-sm">Avg score per engineer</p>
@@ -459,7 +486,9 @@ function BenchmarkCard({
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <span className="w-24 text-right text-sm">Benchmark</span>
+              <span className="w-24 truncate text-right text-sm">
+                {bench.name}
+              </span>
               <div className="relative h-6 flex-1 overflow-hidden rounded bg-secondary">
                 <div
                   className="absolute inset-y-0 left-0 rounded bg-amber-500 transition-all duration-500"
@@ -478,12 +507,12 @@ function BenchmarkCard({
               {benchAvg > 0
                 ? `${((teamAvg / benchAvg - 1) * 100).toFixed(0)}%`
                 : '---'}{' '}
-              above the benchmark
+              above {bench.name}
             </p>
           ) : (
             <p className="text-amber-600 text-xs">
               <ArrowDown className="inline size-3" />
-              Benchmark is{' '}
+              {bench.name} is{' '}
               {teamAvg > 0
                 ? `${((benchAvg / teamAvg - 1) * 100).toFixed(0)}%`
                 : '---'}{' '}
@@ -496,7 +525,7 @@ function BenchmarkCard({
 
         {/* Benchmark top 10 */}
         <div className="flex flex-col gap-2">
-          <p className="font-medium text-sm">Top 10 — Reference repo</p>
+          <p className="font-medium text-sm">Top 10 — {bench.name}</p>
           <div className="flex flex-col gap-0.5">
             {top10.map((eng, i) => (
               <ScoreBar
@@ -516,7 +545,7 @@ function BenchmarkCard({
 
 export function App() {
   const [data, setData] = useState<AuctorData | null>(null)
-  const [benchmark, setBenchmark] = useState<AuctorData | null>(null)
+  const [benchmarks, setBenchmarks] = useState<BenchmarkEntry[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -524,14 +553,22 @@ export function App() {
     setLoading(true)
     setError(null)
     try {
-      const [teamRes, benchRes] = await Promise.all([
-        fetch('/data/stats.json'),
-        fetch('/data/benchmark.json').catch(() => null),
-      ])
+      const teamRes = await fetch('/data/stats.json')
       if (!teamRes.ok) throw new Error(`Failed to load data: ${teamRes.status}`)
       setData(await teamRes.json())
-      if (benchRes?.ok) {
-        setBenchmark(await benchRes.json())
+
+      const manifestRes = await fetch('/data/benchmarks.json').catch(() => null)
+      if (manifestRes?.ok) {
+        const manifest: { name: string; file: string }[] =
+          await manifestRes.json()
+        const entries: BenchmarkEntry[] = []
+        for (const entry of manifest) {
+          const res = await fetch(`/data/${entry.file}`).catch(() => null)
+          if (res?.ok) {
+            entries.push({ name: entry.name, data: await res.json() })
+          }
+        }
+        setBenchmarks(entries)
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
@@ -725,7 +762,9 @@ export function App() {
         </Card>
 
         {/* Benchmark Comparison */}
-        {benchmark ? <BenchmarkCard team={data} benchmark={benchmark} /> : null}
+        {benchmarks.length > 0 ? (
+          <BenchmarkSection team={data} benchmarks={benchmarks} />
+        ) : null}
       </div>
     </div>
   )
