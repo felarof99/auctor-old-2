@@ -96,6 +96,7 @@ def render_json(stats: dict[str, EmployeeStats], window: TimeWindow) -> dict:
                 "insertions": ds.insertions if ds else 0,
                 "deletions": ds.deletions if ds else 0,
                 "loc": ds.loc if ds else 0,
+                "score": round(ds.score, 4) if ds else 0.0,
             })
         engineers.append({
             "name": e.name,
@@ -105,6 +106,7 @@ def render_json(stats: dict[str, EmployeeStats], window: TimeWindow) -> dict:
             "deletions": e.total_deletions,
             "net_loc": e.net_loc,
             "loc": e.total_loc,
+            "score": round(e.total_score, 4),
             "daily": daily,
         })
 
@@ -123,5 +125,6 @@ def render_json(stats: dict[str, EmployeeStats], window: TimeWindow) -> dict:
             "deletions": sum(e.total_deletions for e in rows),
             "net_loc": sum(e.net_loc for e in rows),
             "loc": sum(e.total_loc for e in rows),
+            "score": round(sum(e.total_score for e in rows), 4),
         },
     }

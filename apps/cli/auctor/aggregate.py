@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from auctor.git_stats import Commit
+from auctor.scoring import work_score
 
 
 @dataclass
@@ -14,6 +15,7 @@ class DailyStats:
     merges: int = 0
     insertions: int = 0
     deletions: int = 0
+    score: float = 0.0
 
     @property
     def loc(self) -> int:
@@ -50,6 +52,10 @@ class EmployeeStats:
     def net_loc(self) -> int:
         return self.total_insertions - self.total_deletions
 
+    @property
+    def total_score(self) -> float:
+        return sum(d.score for d in self.daily.values())
+
     def series(self, days: list[date]) -> list[int]:
         """LOC-per-day for the given days, zero-filled for missing days."""
         out: list[int] = []
@@ -57,6 +63,10 @@ class EmployeeStats:
             stats = self.daily.get(d)
             out.append(stats.loc if stats else 0)
         return out
+
+    def score_series(self, days: list[date]) -> list[float]:
+        """Score-per-day for the given days, zero-filled for missing days."""
+        return [self.daily[d].score if d in self.daily else 0.0 for d in days]
 
 
 def aggregate(commits: list[Commit]) -> dict[str, EmployeeStats]:
@@ -76,4 +86,5 @@ def aggregate(commits: list[Commit]) -> dict[str, EmployeeStats]:
             day_stats.merges += 1
         day_stats.insertions += c.insertions
         day_stats.deletions += c.deletions
+        day_stats.score += work_score(c.loc)
     return by_author
