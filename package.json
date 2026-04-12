@@ -19,7 +19,7 @@
     "@types/node": "^24.3.3",
     "lefthook": "^2.0.12",
     "rimraf": "^6.0.1",
-    "typescript": "^5.9.2"
+    "typescript": "^6.0.2"
   },
   "trustedDependencies": [
     "lefthook"
