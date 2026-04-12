@@ -253,9 +253,12 @@ function DailyChart({ engineers }: { engineers: Engineer[] }) {
                 key={d.date}
                 cx={PAD_L + j * xStep}
                 cy={PAD_T + plotH - (d.score / maxScore) * plotH}
-                r={3}
+                r={4}
                 fill={CHART_COLORS[i % CHART_COLORS.length]}
-              />
+                className="hover:r-[6] cursor-pointer opacity-80 hover:opacity-100"
+              >
+                <title>{`${eng.name}: ${d.score.toFixed(2)} (${formatDate(d.date)})`}</title>
+              </circle>
             ))}
           </g>
         ))}
@@ -577,11 +580,16 @@ export function App() {
         {/* Daily score timeline */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <GitPullRequest className="size-4" />
-              Daily Output
-            </CardTitle>
-            <CardDescription>Score per engineer per day</CardDescription>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="flex items-center gap-2">
+                  <GitPullRequest className="size-4" />
+                  Daily Output
+                </CardTitle>
+                <CardDescription>Score per engineer per day</CardDescription>
+              </div>
+              <Legend engineers={data.engineers} />
+            </div>
           </CardHeader>
           <CardContent>
             <DailyChart engineers={data.engineers} />
