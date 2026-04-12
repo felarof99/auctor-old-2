@@ -1,7 +1,8 @@
 from datetime import date
 
 from auctor.aggregate import DailyStats, EmployeeStats
-from auctor.report import render_json, render_summary
+from auctor.git_stats import Commit
+from auctor.report import render_compare, render_detail, render_json, render_summary
 from auctor.time_window import TimeWindow
 
 
@@ -71,6 +72,9 @@ def test_render_json_structure():
     assert result["engineers"][0]["insertions"] == 100
     assert result["engineers"][0]["deletions"] == 10
     assert result["engineers"][0]["net_loc"] == 90
+    assert result["engineers"][0]["active_days"] == 1
+    assert result["engineers"][0]["avg_loc_per_day"] == 110.0
+    assert result["engineers"][0]["avg_commits_per_day"] == 2.0
     assert len(result["engineers"][0]["daily"]) == 7
     assert result["totals"]["commits"] == 3
     assert result["totals"]["insertions"] == 150
@@ -81,3 +85,63 @@ def test_render_json_empty():
     result = render_json({}, _window())
     assert result["engineers"] == []
     assert result["totals"]["commits"] == 0
+
+
+def _commit(author: str, day, repo: str, ins: int, dels: int, subject: str = "test") -> Commit:
+    return Commit(
+        repo=repo, sha="abc12345", author_name=author,
+        author_email=f"{author.lower()}@x.com", committed_at=day,
+        subject=subject, insertions=ins, deletions=dels, is_merge=False,
+    )
+
+
+def test_render_detail_groups_by_engineer():
+    commits = [
+        _commit("Alice", date(2026, 4, 10), "repo-a", 50, 5, "feat: add login"),
+        _commit("Bob", date(2026, 4, 10), "repo-b", 10, 0, "fix: typo"),
+    ]
+    stats = {
+        "Alice": _employee("Alice", date(2026, 4, 10), 50, 5),
+        "Bob": _employee("Bob", date(2026, 4, 10), 10, 0),
+    }
+    out = render_detail(stats, _window(), commits)
+    assert "Alice" in out
+    assert "Bob" in out
+    assert "feat: add login" in out
+    assert "fix: typo" in out
+    assert "repo-a" in out
+
+
+def test_render_compare_shows_deltas():
+    prev_w = TimeWindow(start=date(2026, 3, 29), end=date(2026, 4, 4))
+    cur_stats = {
+        "Alice": _employee("Alice", date(2026, 4, 10), 200, 20, commits=5),
+    }
+    prev_stats = {
+        "Alice": _employee("Alice", date(2026, 3, 30), 100, 10, commits=2),
+    }
+    out = render_compare(cur_stats, prev_stats, _window(), prev_w)
+    assert "Alice" in out
+    assert "vs" in out
+    assert "+150%" in out  # commits: 5 vs 2 = +150%
+
+
+def test_render_compare_new_engineer():
+    prev_w = TimeWindow(start=date(2026, 3, 29), end=date(2026, 4, 4))
+    cur_stats = {"Bob": _employee("Bob", date(2026, 4, 10), 50, 0, commits=1)}
+    out = render_compare(cur_stats, {}, _window(), prev_w)
+    assert "Bob" in out
+    assert "new" in out
+
+
+def test_render_json_with_detail():
+    commits = [
+        _commit("Alice", date(2026, 4, 10), "repo-a", 50, 5, "feat: login"),
+    ]
+    stats = {"Alice": _employee("Alice", date(2026, 4, 10), 50, 5)}
+    result = render_json(stats, _window(), commits)
+    assert "commits_detail" in result["engineers"][0]
+    detail = result["engineers"][0]["commits_detail"]
+    assert len(detail) == 1
+    assert detail[0]["subject"] == "feat: login"
+    assert detail[0]["repo"] == "repo-a"

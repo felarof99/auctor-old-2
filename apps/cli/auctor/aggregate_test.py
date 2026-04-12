@@ -72,3 +72,32 @@ def test_series_zero_fills_missing_days():
         [date(2026, 4, 9), date(2026, 4, 10), date(2026, 4, 11)]
     )
     assert series == [0, 5, 0]
+
+
+def test_repo_breakdown():
+    commits = [
+        _commit("Alice", date(2026, 4, 10), 10, 2),
+        Commit(repo="other-repo", sha="y", author_name="Alice",
+               author_email="alice@x.com", committed_at=date(2026, 4, 10),
+               subject="test", insertions=20, deletions=5, is_merge=False),
+    ]
+    result = aggregate(commits)
+    alice = result["Alice"]
+    assert len(alice.repos) == 2
+    assert alice.repos["r"].commits == 1
+    assert alice.repos["r"].loc == 12
+    assert alice.repos["other-repo"].commits == 1
+    assert alice.repos["other-repo"].loc == 25
+
+
+def test_active_days_and_averages():
+    commits = [
+        _commit("Alice", date(2026, 4, 10), 10, 2),
+        _commit("Alice", date(2026, 4, 10), 8, 0),
+        _commit("Alice", date(2026, 4, 11), 5, 1),
+    ]
+    result = aggregate(commits)
+    alice = result["Alice"]
+    assert alice.active_days == 2
+    assert alice.avg_loc_per_day == (10 + 2 + 8 + 0 + 5 + 1) / 2
+    assert alice.avg_commits_per_day == 3 / 2

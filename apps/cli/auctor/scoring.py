@@ -1,6 +1,8 @@
 """Work-score rubric: LOC size × complexity, normalized to 0.0–1.0."""
 from __future__ import annotations
 
+import re
+
 LOC_BUCKETS: list[tuple[int, str, int]] = [
     (10, "small", 1),
     (50, "medium", 3),
@@ -24,6 +26,34 @@ def loc_bucket(loc: int) -> tuple[str, int]:
         if loc <= threshold:
             return label, score
     return "xlarge", LOC_XLARGE_SCORE
+
+
+_PREFIX_RE = re.compile(r"^(\w+)[(:!]")
+
+PREFIX_COMPLEXITY: dict[str, str] = {
+    "feat": "high",
+    "feature": "high",
+    "refactor": "high",
+    "perf": "high",
+    "fix": "medium",
+    "build": "medium",
+    "ci": "low",
+    "docs": "low",
+    "style": "low",
+    "test": "low",
+    "chore": "low",
+    "revert": "medium",
+}
+
+
+def classify_complexity(subject: str) -> str:
+    """Infer complexity from a conventional-commit subject line."""
+    m = _PREFIX_RE.match(subject.strip().lower())
+    if m:
+        prefix = m.group(1)
+        if prefix in PREFIX_COMPLEXITY:
+            return PREFIX_COMPLEXITY[prefix]
+    return "medium"
 
 
 def work_score(loc: int, complexity: str = "medium") -> float:

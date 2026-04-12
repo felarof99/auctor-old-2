@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from auctor.git_stats import Commit
-from auctor.scoring import work_score
+from auctor.scoring import classify_complexity, work_score
 
 
 @dataclass
@@ -24,9 +24,22 @@ class DailyStats:
 
 
 @dataclass
+class RepoStats:
+    repo: str
+    commits: int = 0
+    insertions: int = 0
+    deletions: int = 0
+
+    @property
+    def loc(self) -> int:
+        return self.insertions + self.deletions
+
+
+@dataclass
 class EmployeeStats:
     name: str
     daily: dict[date, DailyStats] = field(default_factory=dict)
+    repos: dict[str, RepoStats] = field(default_factory=dict)
 
     @property
     def total_commits(self) -> int:
@@ -51,6 +64,18 @@ class EmployeeStats:
     @property
     def net_loc(self) -> int:
         return self.total_insertions - self.total_deletions
+
+    @property
+    def active_days(self) -> int:
+        return sum(1 for d in self.daily.values() if d.commits > 0)
+
+    @property
+    def avg_loc_per_day(self) -> float:
+        return self.total_loc / self.active_days if self.active_days else 0.0
+
+    @property
+    def avg_commits_per_day(self) -> float:
+        return self.total_commits / self.active_days if self.active_days else 0.0
 
     @property
     def total_score(self) -> float:
@@ -86,5 +111,12 @@ def aggregate(commits: list[Commit]) -> dict[str, EmployeeStats]:
             day_stats.merges += 1
         day_stats.insertions += c.insertions
         day_stats.deletions += c.deletions
-        day_stats.score += work_score(c.loc)
+        day_stats.score += work_score(c.loc, classify_complexity(c.subject))
+        repo_stats = emp.repos.get(c.repo)
+        if repo_stats is None:
+            repo_stats = RepoStats(repo=c.repo)
+            emp.repos[c.repo] = repo_stats
+        repo_stats.commits += 1
+        repo_stats.insertions += c.insertions
+        repo_stats.deletions += c.deletions
     return by_author

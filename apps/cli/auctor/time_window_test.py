@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from auctor.time_window import TimeWindow, parse_window
+from auctor.time_window import TimeWindow, parse_window, previous_window
 
 
 def test_parse_zero_day_is_today():
@@ -39,3 +39,11 @@ def test_all_days_enumerates_window():
         date(2026, 4, 10),
         date(2026, 4, 11),
     ]
+
+
+def test_previous_window_seven_days():
+    w = TimeWindow(start=date(2026, 4, 5), end=date(2026, 4, 11))
+    prev = previous_window(w)
+    assert prev.days == 7
+    assert prev.end == date(2026, 4, 4)
+    assert prev.start == date(2026, 3, 29)

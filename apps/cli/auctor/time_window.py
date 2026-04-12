@@ -30,6 +30,12 @@ class TimeWindow:
         return f"{self.start.isoformat()} → {self.end.isoformat()} ({self.days}d)"
 
 
+def previous_window(window: TimeWindow) -> TimeWindow:
+    """Return the window of equal length immediately before `window`."""
+    delta = timedelta(days=window.days)
+    return TimeWindow(start=window.start - delta, end=window.start - timedelta(days=1))
+
+
 def parse_window(arg: str, today: date | None = None) -> TimeWindow:
     """Parse '0d' / '-7d' / '-14d' into a TimeWindow ending today."""
     today = today or date.today()

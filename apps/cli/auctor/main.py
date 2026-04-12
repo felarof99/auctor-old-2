@@ -10,8 +10,8 @@ from pathlib import Path
 from auctor.aggregate import aggregate
 from auctor.config import load_config
 from auctor.git_stats import collect_commits
-from auctor.report import render_chart, render_json, render_summary
-from auctor.time_window import parse_window
+from auctor.report import render_chart, render_compare, render_detail, render_json, render_summary
+from auctor.time_window import parse_window, previous_window
 
 # Subcommand tokens we silently accept and strip (so `auctor repo -7d` and
 # `auctor report -7d` both work, in addition to plain `auctor -7d`).
@@ -56,6 +56,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="Output structured JSON instead of text.",
     )
     p.add_argument(
+        "--detail",
+        action="store_true",
+        help="Show individual commits per engineer.",
+    )
+    p.add_argument(
+        "--compare",
+        action="store_true",
+        help="Compare current period against the previous period of equal length.",
+    )
+    p.add_argument(
         "--output",
         "-o",
         type=Path,
@@ -77,6 +87,23 @@ def split_window(argv: list[str]) -> tuple[str, list[str]]:
         if _WINDOW_TOKEN.match(tok):
             return tok, argv[:i] + argv[i + 1 :]
     return DEFAULT_WINDOW, argv
+
+
+def _collect_window(config, start, end, all_branches: bool) -> list:
+    """Collect and normalize commits across all configured repos."""
+    from auctor.git_stats import Commit
+    result: list[Commit] = []
+    for repo in config.repos:
+        try:
+            commits = collect_commits(repo, start, end, all_branches=all_branches)
+        except (FileNotFoundError, RuntimeError) as e:
+            print(f"warning: skipping {repo}: {e}", file=sys.stderr)
+            continue
+        for c in commits:
+            c.author_name = config.normalize_author(c.author_email, c.author_name)
+        commits = [c for c in commits if not config.is_excluded(c.author_name)]
+        result.extend(commits)
+    return result
 
 
 def run(argv: list[str] | None = None) -> int:
@@ -104,27 +131,27 @@ def run(argv: list[str] | None = None) -> int:
         return 2
 
     use_all_branches = config.all_branches and not args.main_only
-
-    all_commits = []
-    for repo in config.repos:
-        try:
-            commits = collect_commits(
-                repo, window.start, window.end, all_branches=use_all_branches
-            )
-        except (FileNotFoundError, RuntimeError) as e:
-            print(f"warning: skipping {repo}: {e}", file=sys.stderr)
-            continue
-
-        for c in commits:
-            c.author_name = config.normalize_author(c.author_email, c.author_name)
-        commits = [c for c in commits if not config.is_excluded(c.author_name)]
-        all_commits.extend(commits)
-
+    all_commits = _collect_window(config, window.start, window.end, use_all_branches)
     stats = aggregate(all_commits)
 
+    prev_stats = None
+    prev_window_obj = None
+    if args.compare:
+        prev_window_obj = previous_window(window)
+        prev_commits = _collect_window(
+            config, prev_window_obj.start, prev_window_obj.end, use_all_branches
+        )
+        prev_stats = aggregate(prev_commits)
+
     if args.json_output:
-        payload = render_json(stats, window)
+        payload = render_json(stats, window, all_commits if args.detail else None)
+        if args.compare and prev_stats is not None:
+            payload["previous"] = render_json(prev_stats, prev_window_obj)
         text = json.dumps(payload, indent=2)
+    elif args.compare and prev_stats is not None:
+        text = render_compare(stats, prev_stats, window, prev_window_obj)
+    elif args.detail:
+        text = render_detail(stats, window, all_commits)
     else:
         text = render_summary(stats, window)
 

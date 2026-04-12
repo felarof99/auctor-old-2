@@ -1,4 +1,4 @@
-from auctor.scoring import loc_bucket, work_score, MAX_SCORE
+from auctor.scoring import classify_complexity, loc_bucket, work_score, MAX_SCORE
 
 
 def test_loc_bucket_small():
@@ -39,3 +39,29 @@ def test_work_score_max():
 def test_work_score_min():
     # small (1) × low (1) = 1/81
     assert work_score(1, "low") == 1 / MAX_SCORE
+
+
+def test_classify_complexity_feat():
+    assert classify_complexity("feat: add login") == "high"
+    assert classify_complexity("feat(auth): add login") == "high"
+
+
+def test_classify_complexity_fix():
+    assert classify_complexity("fix: typo in readme") == "medium"
+    assert classify_complexity("fix(ui): button color") == "medium"
+
+
+def test_classify_complexity_docs():
+    assert classify_complexity("docs: update readme") == "low"
+    assert classify_complexity("chore: bump deps") == "low"
+    assert classify_complexity("test: add unit tests") == "low"
+
+
+def test_classify_complexity_refactor():
+    assert classify_complexity("refactor: extract helper") == "high"
+    assert classify_complexity("perf: optimize query") == "high"
+
+
+def test_classify_complexity_unknown_defaults_medium():
+    assert classify_complexity("random commit message") == "medium"
+    assert classify_complexity("WIP stuff") == "medium"
