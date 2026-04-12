@@ -2,6 +2,7 @@ import {
   Activity,
   ArrowDown,
   ArrowUp,
+  BarChart3,
   Code2,
   GitCommit,
   GitPullRequest,
@@ -403,8 +404,119 @@ function Legend({ engineers }: { engineers: Engineer[] }) {
   )
 }
 
+function BenchmarkCard({
+  team,
+  benchmark,
+}: {
+  team: AuctorData
+  benchmark: AuctorData
+}) {
+  const teamAvg =
+    team.engineers.length > 0 ? team.totals.score / team.engineers.length : 0
+  const benchAvg =
+    benchmark.engineers.length > 0
+      ? benchmark.totals.score / benchmark.engineers.length
+      : 0
+  const maxAvg = Math.max(teamAvg, benchAvg, 0.01)
+  const top10 = benchmark.engineers
+    .slice()
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 10)
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <BarChart3 className="size-4" />
+              Benchmark Comparison
+            </CardTitle>
+            <CardDescription>
+              Your team vs reference repo ({benchmark.window.days}d window)
+            </CardDescription>
+          </div>
+          <Badge variant="outline" className="text-xs">
+            {benchmark.engineers.length} contributors
+          </Badge>
+        </div>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-6">
+        {/* Avg score comparison */}
+        <div className="flex flex-col gap-2">
+          <p className="font-medium text-sm">Avg score per engineer</p>
+          <div className="flex flex-col gap-1.5">
+            <div className="flex items-center gap-3">
+              <span className="w-24 text-right text-sm">Your team</span>
+              <div className="relative h-6 flex-1 overflow-hidden rounded bg-secondary">
+                <div
+                  className="absolute inset-y-0 left-0 rounded bg-blue-500 transition-all duration-500"
+                  style={{ width: `${(teamAvg / maxAvg) * 100}%` }}
+                />
+                <span className="absolute inset-y-0 right-2 flex items-center font-mono font-semibold text-xs">
+                  {teamAvg.toFixed(2)}
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="w-24 text-right text-sm">Benchmark</span>
+              <div className="relative h-6 flex-1 overflow-hidden rounded bg-secondary">
+                <div
+                  className="absolute inset-y-0 left-0 rounded bg-amber-500 transition-all duration-500"
+                  style={{ width: `${(benchAvg / maxAvg) * 100}%` }}
+                />
+                <span className="absolute inset-y-0 right-2 flex items-center font-mono font-semibold text-xs">
+                  {benchAvg.toFixed(2)}
+                </span>
+              </div>
+            </div>
+          </div>
+          {teamAvg > benchAvg ? (
+            <p className="text-green-600 text-xs">
+              <ArrowUp className="inline size-3" />
+              Your team is{' '}
+              {benchAvg > 0
+                ? `${((teamAvg / benchAvg - 1) * 100).toFixed(0)}%`
+                : '---'}{' '}
+              above the benchmark
+            </p>
+          ) : (
+            <p className="text-amber-600 text-xs">
+              <ArrowDown className="inline size-3" />
+              Benchmark is{' '}
+              {teamAvg > 0
+                ? `${((benchAvg / teamAvg - 1) * 100).toFixed(0)}%`
+                : '---'}{' '}
+              above your team
+            </p>
+          )}
+        </div>
+
+        <Separator />
+
+        {/* Benchmark top 10 */}
+        <div className="flex flex-col gap-2">
+          <p className="font-medium text-sm">Top 10 — Reference repo</p>
+          <div className="flex flex-col gap-0.5">
+            {top10.map((eng, i) => (
+              <ScoreBar
+                key={eng.name}
+                engineer={eng}
+                maxScore={top10[0]?.score ?? 1}
+                color="#f59e0b"
+                rank={i + 1}
+              />
+            ))}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
 export function App() {
   const [data, setData] = useState<AuctorData | null>(null)
+  const [benchmark, setBenchmark] = useState<AuctorData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -412,10 +524,15 @@ export function App() {
     setLoading(true)
     setError(null)
     try {
-      const res = await fetch('/data/stats.json')
-      if (!res.ok) throw new Error(`Failed to load data: ${res.status}`)
-      const json = await res.json()
-      setData(json)
+      const [teamRes, benchRes] = await Promise.all([
+        fetch('/data/stats.json'),
+        fetch('/data/benchmark.json').catch(() => null),
+      ])
+      if (!teamRes.ok) throw new Error(`Failed to load data: ${teamRes.status}`)
+      setData(await teamRes.json())
+      if (benchRes?.ok) {
+        setBenchmark(await benchRes.json())
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
@@ -606,6 +723,9 @@ export function App() {
             <EngineerTable engineers={data.engineers} />
           </CardContent>
         </Card>
+
+        {/* Benchmark Comparison */}
+        {benchmark ? <BenchmarkCard team={data} benchmark={benchmark} /> : null}
       </div>
     </div>
   )
