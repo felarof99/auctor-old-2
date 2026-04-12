@@ -1,4 +1,4 @@
-from auctor.scoring import classify_complexity, loc_bucket, work_score, MAX_SCORE
+from auctor.scoring import classify_complexity, classify_work_type, loc_bucket, work_score, MAX_SCORE
 
 
 def test_loc_bucket_small():
@@ -65,3 +65,27 @@ def test_classify_complexity_refactor():
 def test_classify_complexity_unknown_defaults_medium():
     assert classify_complexity("random commit message") == "medium"
     assert classify_complexity("WIP stuff") == "medium"
+
+
+def test_classify_work_type_feature():
+    assert classify_work_type("feat: add login") == "feature"
+    assert classify_work_type("refactor: extract module") == "feature"
+    assert classify_work_type("perf: optimize query") == "feature"
+
+
+def test_classify_work_type_bug():
+    assert classify_work_type("fix: null pointer") == "bug"
+    assert classify_work_type("hotfix: crash on startup") == "bug"
+    assert classify_work_type("revert: bad deploy") == "bug"
+
+
+def test_classify_work_type_ktlo():
+    assert classify_work_type("docs: update readme") == "ktlo"
+    assert classify_work_type("chore: bump deps") == "ktlo"
+    assert classify_work_type("test: add coverage") == "ktlo"
+    assert classify_work_type("ci: fix pipeline") == "ktlo"
+    assert classify_work_type("build: update config") == "ktlo"
+
+
+def test_classify_work_type_unknown_defaults_feature():
+    assert classify_work_type("add new dashboard") == "feature"

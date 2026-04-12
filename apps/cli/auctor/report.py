@@ -116,6 +116,81 @@ def render_compare(
     return "\n".join(lines)
 
 
+def render_leaderboard(stats: dict[str, EmployeeStats], window: TimeWindow) -> str:
+    """Ranked leaderboard sorted by total work score."""
+    lines: list[str] = ["", f"  auctor — {window}  (leaderboard)", ""]
+    if not stats:
+        lines.append("  No commits in this window.")
+        lines.append("")
+        return "\n".join(lines)
+
+    rows = sorted(stats.values(), key=lambda e: e.total_score, reverse=True)
+    name_w = max(len("Engineer"), max(len(e.name) for e in rows))
+    header = (
+        f"  {'#':>3}  {'Engineer'.ljust(name_w)}  "
+        f"{'Score':>7}  {'Commits':>8}  {'LOC':>8}  "
+        f"{'Active':>6}  {'Avg LOC':>8}"
+    )
+    divider = "  " + "-" * (len(header) - 2)
+    lines.append(header)
+    lines.append(divider)
+    for rank, e in enumerate(rows, 1):
+        lines.append(
+            f"  {rank:>3}  {e.name.ljust(name_w)}  "
+            f"{e.total_score:>7.2f}  "
+            f"{e.total_commits:>8}  "
+            f"{e.total_loc:>8}  "
+            f"{e.active_days:>6}  "
+            f"{e.avg_loc_per_day:>8.0f}"
+        )
+    lines.append(divider)
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _type_pct(emp: EmployeeStats, wtype: str) -> str:
+    ts = emp.by_type.get(wtype)
+    if not ts or emp.total_loc == 0:
+        return "0%"
+    return f"{ts.loc / emp.total_loc * 100:.0f}%"
+
+
+def render_type_breakdown(stats: dict[str, EmployeeStats], window: TimeWindow) -> str:
+    """Show Feature / Bug / KTLO breakdown per engineer."""
+    lines: list[str] = ["", f"  auctor — {window}  (type breakdown)", ""]
+    if not stats:
+        lines.append("  No commits in this window.")
+        lines.append("")
+        return "\n".join(lines)
+
+    rows = sorted(stats.values(), key=lambda e: e.total_loc, reverse=True)
+    name_w = max(len("Engineer"), max(len(e.name) for e in rows))
+    header = (
+        f"  {'Engineer'.ljust(name_w)}  "
+        f"{'Feature':>10}  {'Bug':>10}  {'KTLO':>10}  "
+        f"{'Feat%':>6}  {'Bug%':>5}  {'KTLO%':>6}"
+    )
+    divider = "  " + "-" * (len(header) - 2)
+    lines.append(header)
+    lines.append(divider)
+    for e in rows:
+        feat = e.by_type.get("feature")
+        bug = e.by_type.get("bug")
+        ktlo = e.by_type.get("ktlo")
+        lines.append(
+            f"  {e.name.ljust(name_w)}  "
+            f"{feat.loc if feat else 0:>10}  "
+            f"{bug.loc if bug else 0:>10}  "
+            f"{ktlo.loc if ktlo else 0:>10}  "
+            f"{_type_pct(e, 'feature'):>6}  "
+            f"{_type_pct(e, 'bug'):>5}  "
+            f"{_type_pct(e, 'ktlo'):>6}"
+        )
+    lines.append(divider)
+    lines.append("")
+    return "\n".join(lines)
+
+
 def render_chart(stats: dict[str, EmployeeStats], window: TimeWindow) -> None:
     """Render a terminal line chart — one series per engineer."""
     if not stats:
@@ -218,6 +293,10 @@ def render_json(stats: dict[str, EmployeeStats], window: TimeWindow, commits: li
                 }
                 for r in sorted(e.repos.values(), key=lambda r: r.loc, reverse=True)
             ],
+            "by_type": {
+                wt: {"commits": ts.commits, "loc": ts.loc, "insertions": ts.insertions, "deletions": ts.deletions}
+                for wt, ts in sorted(e.by_type.items())
+            },
             "daily": daily,
         })
         if commits is not None:

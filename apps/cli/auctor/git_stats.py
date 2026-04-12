@@ -130,9 +130,11 @@ def collect_commits(
     all_branches: bool = True,
 ) -> list[Commit]:
     """Run git log on `repo_path` for the given window and return commits."""
-    repo = Path(repo_path).expanduser()
-    if not repo.exists():
-        raise FileNotFoundError(f"Repo path does not exist: {repo_path}")
+    repo = Path(repo_path).expanduser().resolve()
+    if not repo.is_dir():
+        raise FileNotFoundError(f"Repo path is not a directory: {repo_path}")
+    if not (repo / ".git").is_dir() and not repo.name.endswith(".git"):
+        raise ValueError(f"Not a git repository (no .git dir): {repo_path}")
     cmd = _build_git_log_cmd(str(repo), start, end, all_branches)
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode != 0:

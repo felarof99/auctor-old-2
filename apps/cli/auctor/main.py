@@ -10,7 +10,10 @@ from pathlib import Path
 from auctor.aggregate import aggregate
 from auctor.config import load_config
 from auctor.git_stats import collect_commits
-from auctor.report import render_chart, render_compare, render_detail, render_json, render_summary
+from auctor.report import (
+    render_chart, render_compare, render_detail, render_json,
+    render_leaderboard, render_summary, render_type_breakdown,
+)
 from auctor.time_window import parse_window, previous_window
 
 # Subcommand tokens we silently accept and strip (so `auctor repo -7d` and
@@ -66,6 +69,21 @@ def build_parser() -> argparse.ArgumentParser:
         help="Compare current period against the previous period of equal length.",
     )
     p.add_argument(
+        "--type-breakdown",
+        action="store_true",
+        help="Show Feature/Bug/KTLO breakdown per engineer.",
+    )
+    p.add_argument(
+        "--leaderboard",
+        action="store_true",
+        help="Show ranked leaderboard sorted by work score.",
+    )
+    p.add_argument(
+        "--store",
+        action="store_true",
+        help="Save the report snapshot to SQLite (~/.auctor/auctor.db).",
+    )
+    p.add_argument(
         "--output",
         "-o",
         type=Path,
@@ -96,7 +114,7 @@ def _collect_window(config, start, end, all_branches: bool) -> list:
     for repo in config.repos:
         try:
             commits = collect_commits(repo, start, end, all_branches=all_branches)
-        except (FileNotFoundError, RuntimeError) as e:
+        except (FileNotFoundError, RuntimeError, ValueError) as e:
             print(f"warning: skipping {repo}: {e}", file=sys.stderr)
             continue
         for c in commits:
@@ -150,6 +168,10 @@ def run(argv: list[str] | None = None) -> int:
         text = json.dumps(payload, indent=2)
     elif args.compare and prev_stats is not None:
         text = render_compare(stats, prev_stats, window, prev_window_obj)
+    elif args.leaderboard:
+        text = render_leaderboard(stats, window)
+    elif args.type_breakdown:
+        text = render_type_breakdown(stats, window)
     elif args.detail:
         text = render_detail(stats, window, all_commits)
     else:

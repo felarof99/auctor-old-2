@@ -101,3 +101,25 @@ def test_active_days_and_averages():
     assert alice.active_days == 2
     assert alice.avg_loc_per_day == (10 + 2 + 8 + 0 + 5 + 1) / 2
     assert alice.avg_commits_per_day == 3 / 2
+
+
+def test_work_type_tracking():
+    commits = [
+        Commit(repo="r", sha="a", author_name="Alice", author_email="a@x.com",
+               committed_at=date(2026, 4, 10), subject="feat: login",
+               insertions=100, deletions=10, is_merge=False),
+        Commit(repo="r", sha="b", author_name="Alice", author_email="a@x.com",
+               committed_at=date(2026, 4, 10), subject="fix: crash",
+               insertions=5, deletions=2, is_merge=False),
+        Commit(repo="r", sha="c", author_name="Alice", author_email="a@x.com",
+               committed_at=date(2026, 4, 10), subject="docs: readme",
+               insertions=3, deletions=0, is_merge=False),
+    ]
+    result = aggregate(commits)
+    alice = result["Alice"]
+    assert alice.by_type["feature"].commits == 1
+    assert alice.by_type["feature"].loc == 110
+    assert alice.by_type["bug"].commits == 1
+    assert alice.by_type["bug"].loc == 7
+    assert alice.by_type["ktlo"].commits == 1
+    assert alice.by_type["ktlo"].loc == 3

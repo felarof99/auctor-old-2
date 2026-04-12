@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from auctor.git_stats import Commit
-from auctor.scoring import classify_complexity, work_score
+from auctor.scoring import WORK_TYPES, classify_complexity, classify_work_type, work_score
 
 
 @dataclass
@@ -36,10 +36,22 @@ class RepoStats:
 
 
 @dataclass
+class TypeStats:
+    commits: int = 0
+    insertions: int = 0
+    deletions: int = 0
+
+    @property
+    def loc(self) -> int:
+        return self.insertions + self.deletions
+
+
+@dataclass
 class EmployeeStats:
     name: str
     daily: dict[date, DailyStats] = field(default_factory=dict)
     repos: dict[str, RepoStats] = field(default_factory=dict)
+    by_type: dict[str, TypeStats] = field(default_factory=dict)
 
     @property
     def total_commits(self) -> int:
@@ -119,4 +131,12 @@ def aggregate(commits: list[Commit]) -> dict[str, EmployeeStats]:
         repo_stats.commits += 1
         repo_stats.insertions += c.insertions
         repo_stats.deletions += c.deletions
+        wt = classify_work_type(c.subject)
+        type_stats = emp.by_type.get(wt)
+        if type_stats is None:
+            type_stats = TypeStats()
+            emp.by_type[wt] = type_stats
+        type_stats.commits += 1
+        type_stats.insertions += c.insertions
+        type_stats.deletions += c.deletions
     return by_author

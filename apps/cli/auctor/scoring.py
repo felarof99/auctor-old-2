@@ -46,6 +46,36 @@ PREFIX_COMPLEXITY: dict[str, str] = {
 }
 
 
+WORK_TYPES = ("feature", "bug", "ktlo")
+
+PREFIX_WORK_TYPE: dict[str, str] = {
+    "feat": "feature",
+    "feature": "feature",
+    "refactor": "feature",
+    "perf": "feature",
+    "fix": "bug",
+    "bugfix": "bug",
+    "hotfix": "bug",
+    "revert": "bug",
+    "docs": "ktlo",
+    "style": "ktlo",
+    "test": "ktlo",
+    "chore": "ktlo",
+    "ci": "ktlo",
+    "build": "ktlo",
+}
+
+
+def classify_work_type(subject: str) -> str:
+    """Classify a commit subject into Feature / Bug / KTLO."""
+    m = _PREFIX_RE.match(subject.strip().lower())
+    if m:
+        prefix = m.group(1)
+        if prefix in PREFIX_WORK_TYPE:
+            return PREFIX_WORK_TYPE[prefix]
+    return "feature"
+
+
 def classify_complexity(subject: str) -> str:
     """Infer complexity from a conventional-commit subject line."""
     m = _PREFIX_RE.match(subject.strip().lower())
