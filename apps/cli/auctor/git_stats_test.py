@@ -22,6 +22,7 @@ def _mk_output(*records: tuple[str, str, str, str, str, str]) -> str:
 
 
 def test_parse_shortstat_variants():
+    """Tests that parse_shortstat handles insertions-only, deletions-only, both, and garbage input."""
     assert parse_shortstat(" 3 files changed, 12 insertions(+), 5 deletions(-)") == (12, 5)
     assert parse_shortstat(" 1 file changed, 7 insertions(+)") == (7, 0)
     assert parse_shortstat(" 2 files changed, 4 deletions(-)") == (0, 4)
@@ -29,6 +30,7 @@ def test_parse_shortstat_variants():
 
 
 def test_parse_git_log_single_commit():
+    """Tests that a single commit is parsed with correct sha, author, date, LOC, and merge status."""
     raw = _mk_output(
         (
             "abc123",
@@ -55,6 +57,7 @@ def test_parse_git_log_single_commit():
 
 
 def test_parse_git_log_detects_merge_by_multiple_parents():
+    """Tests that commits with multiple parents are flagged as merge commits."""
     raw = _mk_output(
         (
             "deadbee",
@@ -73,11 +76,13 @@ def test_parse_git_log_detects_merge_by_multiple_parents():
 
 
 def test_parse_git_log_empty_returns_empty():
+    """Tests that empty or whitespace-only git log output returns an empty list."""
     assert parse_git_log("", "r") == []
     assert parse_git_log("   \n\n", "r") == []
 
 
 def test_build_git_log_cmd_respects_flags():
+    """Tests that --all is included when all_branches=True and --until is set to end+1 day."""
     cmd = _build_git_log_cmd("/tmp/r", date(2026, 4, 5), date(2026, 4, 11), all_branches=True)
     assert cmd[:4] == ["git", "-C", "/tmp/r", "log"]
     assert "--all" in cmd

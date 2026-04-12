@@ -15,6 +15,7 @@ def _sample_payload(start: str = "2026-04-05", end: str = "2026-04-11") -> dict:
 
 
 def test_save_and_load_snapshot():
+    """Tests that a snapshot can be saved and loaded back with correct payload data."""
     with tempfile.TemporaryDirectory() as td:
         db = Path(td) / "test.db"
         payload = _sample_payload()
@@ -26,6 +27,7 @@ def test_save_and_load_snapshot():
 
 
 def test_list_snapshots():
+    """Tests that list_snapshots returns all snapshots ordered most recent first."""
     with tempfile.TemporaryDirectory() as td:
         db = Path(td) / "test.db"
         save_snapshot(_sample_payload(), db_path=db)
@@ -36,12 +38,14 @@ def test_list_snapshots():
 
 
 def test_load_snapshot_missing():
+    """Tests that loading a nonexistent snapshot ID returns None."""
     with tempfile.TemporaryDirectory() as td:
         db = Path(td) / "test.db"
         assert load_snapshot(999, db_path=db) is None
 
 
 def test_load_snapshots_for_range():
+    """Tests that load_snapshots_for_range filters snapshots by overlapping date range."""
     with tempfile.TemporaryDirectory() as td:
         db = Path(td) / "test.db"
         save_snapshot(_sample_payload("2026-04-05", "2026-04-11"), db_path=db)
