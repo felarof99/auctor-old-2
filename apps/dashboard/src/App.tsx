@@ -75,11 +75,16 @@ type AuctorData = {
 }
 
 const CHART_COLORS = [
-  'var(--chart-1)',
-  'var(--chart-2)',
-  'var(--chart-3)',
-  'var(--chart-4)',
-  'var(--chart-5)',
+  '#3b82f6', // blue
+  '#ef4444', // red
+  '#22c55e', // green
+  '#f59e0b', // amber
+  '#8b5cf6', // violet
+  '#ec4899', // pink
+  '#06b6d4', // cyan
+  '#f97316', // orange
+  '#14b8a6', // teal
+  '#6366f1', // indigo
 ]
 
 function formatDate(iso: string) {
@@ -164,73 +169,110 @@ function ScoreBar({
 
 function DailyChart({ engineers }: { engineers: Engineer[] }) {
   const days = engineers[0]?.daily.map((d) => d.date) ?? []
-  const maxDayScore = useMemo(() => {
+
+  const maxScore = useMemo(() => {
     let max = 0
-    for (const day of days) {
-      let sum = 0
-      for (const eng of engineers) {
-        const entry = eng.daily.find((d) => d.date === day)
-        sum += entry?.score ?? 0
+    for (const eng of engineers) {
+      for (const d of eng.daily) {
+        if (d.score > max) max = d.score
       }
-      if (sum > max) max = sum
     }
     return max || 1
-  }, [engineers, days])
+  }, [engineers])
+
+  const W = 800
+  const H = 180
+  const PAD_L = 40
+  const PAD_R = 10
+  const PAD_T = 10
+  const PAD_B = 30
+  const plotW = W - PAD_L - PAD_R
+  const plotH = H - PAD_T - PAD_B
+
+  const xStep = days.length > 1 ? plotW / (days.length - 1) : plotW
+
+  function toPath(eng: Engineer) {
+    return eng.daily
+      .map((d, i) => {
+        const x = PAD_L + i * xStep
+        const y = PAD_T + plotH - (d.score / maxScore) * plotH
+        return `${i === 0 ? 'M' : 'L'}${x},${y}`
+      })
+      .join(' ')
+  }
+
+  const gridLines = [0, 0.25, 0.5, 0.75, 1].map((f) => ({
+    y: PAD_T + plotH - f * plotH,
+    label: (f * maxScore).toFixed(1),
+  }))
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex h-40 items-end gap-1">
-        {days.map((day) => {
-          const segments = engineers.map((eng, i) => {
-            const entry = eng.daily.find((d) => d.date === day)
-            return {
-              score: entry?.score ?? 0,
-              color: CHART_COLORS[i % CHART_COLORS.length],
-            }
-          })
-          const totalScore = segments.reduce((s, seg) => s + seg.score, 0)
-          const totalPct = (totalScore / maxDayScore) * 100
-
-          return (
-            <div
-              key={day}
-              className="group relative flex h-full flex-1 flex-col justify-end"
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full"
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label="Daily output score per engineer"
+      >
+        {gridLines.map((g) => (
+          <g key={g.label}>
+            <line
+              x1={PAD_L}
+              y1={g.y}
+              x2={W - PAD_R}
+              y2={g.y}
+              stroke="currentColor"
+              strokeOpacity={0.08}
+              strokeDasharray="4 4"
+            />
+            <text
+              x={PAD_L - 4}
+              y={g.y + 3}
+              textAnchor="end"
+              fill="currentColor"
+              opacity={0.4}
+              fontSize={9}
             >
-              <div
-                className="relative w-full overflow-hidden rounded-t-sm transition-all duration-300"
-                style={{ height: `${Math.max(totalPct, 1)}%` }}
-              >
-                {segments.map((seg, i) => {
-                  const segPct =
-                    totalScore > 0 ? (seg.score / totalScore) * 100 : 0
-                  return segPct > 0 ? (
-                    <div
-                      key={engineers[i].name}
-                      style={{
-                        height: `${segPct}%`,
-                        backgroundColor: seg.color,
-                      }}
-                    />
-                  ) : null
-                })}
-              </div>
-              <div className="pointer-events-none absolute -top-8 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded bg-foreground px-2 py-1 text-background text-xs group-hover:block">
-                {totalScore.toFixed(2)}
-              </div>
-            </div>
-          )
-        })}
-      </div>
-      <div className="flex gap-1">
-        {days.map((day) => (
-          <div
+              {g.label}
+            </text>
+          </g>
+        ))}
+        {engineers.map((eng, i) => (
+          <g key={eng.name}>
+            <path
+              d={toPath(eng)}
+              fill="none"
+              stroke={CHART_COLORS[i % CHART_COLORS.length]}
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {eng.daily.map((d, j) => (
+              <circle
+                key={d.date}
+                cx={PAD_L + j * xStep}
+                cy={PAD_T + plotH - (d.score / maxScore) * plotH}
+                r={3}
+                fill={CHART_COLORS[i % CHART_COLORS.length]}
+              />
+            ))}
+          </g>
+        ))}
+        {days.map((day, i) => (
+          <text
             key={day}
-            className="flex-1 text-center text-[10px] text-muted-foreground"
+            x={PAD_L + i * xStep}
+            y={H - 6}
+            textAnchor="middle"
+            fill="currentColor"
+            opacity={0.5}
+            fontSize={10}
           >
             {formatDate(day)}
-          </div>
+          </text>
         ))}
-      </div>
+      </svg>
     </div>
   )
 }
@@ -539,9 +581,7 @@ export function App() {
               <GitPullRequest className="size-4" />
               Daily Output
             </CardTitle>
-            <CardDescription>
-              Stacked score per day across all engineers
-            </CardDescription>
+            <CardDescription>Score per engineer per day</CardDescription>
           </CardHeader>
           <CardContent>
             <DailyChart engineers={data.engineers} />
