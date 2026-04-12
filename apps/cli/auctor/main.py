@@ -1,0 +1,148 @@
+"""auctor CLI entry point."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+from auctor.aggregate import aggregate
+from auctor.config import load_config
+from auctor.git_stats import collect_commits
+from auctor.report import render_chart, render_json, render_summary
+from auctor.time_window import parse_window
+
+# Subcommand tokens we silently accept and strip (so `auctor repo -7d` and
+# `auctor report -7d` both work, in addition to plain `auctor -7d`).
+_IGNORED_LEADING = {"repo", "report"}
+
+# Window tokens like "0d", "-7d", "-14d". argparse can't parse these as
+# positionals because they start with '-', so we pluck them out manually.
+_WINDOW_TOKEN = re.compile(r"^-?\d+d$")
+
+DEFAULT_WINDOW = "-7d"
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="auctor",
+        description=(
+            "Team productivity tracking — lines of code per day per engineer "
+            "across a configured list of git repos. "
+            "Pass a window like '0d', '-7d', or '-14d' (default: -7d)."
+        ),
+    )
+    p.add_argument(
+        "-c",
+        "--config",
+        type=Path,
+        help="Path to auctor.yaml. Default: search CWD upward, then ~/.auctor/.",
+    )
+    p.add_argument(
+        "--no-chart",
+        action="store_true",
+        help="Print only the text summary; skip the terminal chart.",
+    )
+    p.add_argument(
+        "--main-only",
+        action="store_true",
+        help="Only count commits on the default branch (overrides config.all_branches).",
+    )
+    p.add_argument(
+        "--json",
+        action="store_true",
+        dest="json_output",
+        help="Output structured JSON instead of text.",
+    )
+    p.add_argument(
+        "--output",
+        "-o",
+        type=Path,
+        help="Write output to a file instead of stdout.",
+    )
+    return p
+
+
+def split_window(argv: list[str]) -> tuple[str, list[str]]:
+    """Pull out a leading `repo`/`report` token and the first window token.
+
+    Returns (window_arg, remaining_argv). If no window token is present, the
+    default (-7d) is returned.
+    """
+    argv = list(argv)
+    if argv and argv[0] in _IGNORED_LEADING:
+        argv = argv[1:]
+    for i, tok in enumerate(argv):
+        if _WINDOW_TOKEN.match(tok):
+            return tok, argv[:i] + argv[i + 1 :]
+    return DEFAULT_WINDOW, argv
+
+
+def run(argv: list[str] | None = None) -> int:
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    window_arg, remaining = split_window(raw_argv)
+    args = build_parser().parse_args(remaining)
+
+    try:
+        window = parse_window(window_arg)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+
+    try:
+        config = load_config(args.config)
+    except FileNotFoundError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+
+    if not config.repos:
+        print(
+            "error: no repos configured. Add repo paths under `repos:` in auctor.yaml.",
+            file=sys.stderr,
+        )
+        return 2
+
+    use_all_branches = config.all_branches and not args.main_only
+
+    all_commits = []
+    for repo in config.repos:
+        try:
+            commits = collect_commits(
+                repo, window.start, window.end, all_branches=use_all_branches
+            )
+        except (FileNotFoundError, RuntimeError) as e:
+            print(f"warning: skipping {repo}: {e}", file=sys.stderr)
+            continue
+
+        for c in commits:
+            c.author_name = config.normalize_author(c.author_email, c.author_name)
+        commits = [c for c in commits if not config.is_excluded(c.author_name)]
+        all_commits.extend(commits)
+
+    stats = aggregate(all_commits)
+
+    if args.json_output:
+        payload = render_json(stats, window)
+        text = json.dumps(payload, indent=2)
+    else:
+        text = render_summary(stats, window)
+
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(text + "\n")
+    else:
+        print(text)
+
+    if not args.json_output and not args.no_chart and not args.output:
+        render_chart(stats, window)
+
+    return 0
+
+
+def main() -> None:
+    raise SystemExit(run())
+
+
+if __name__ == "__main__":
+    main()

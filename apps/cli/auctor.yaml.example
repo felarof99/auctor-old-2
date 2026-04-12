@@ -1,0 +1,23 @@
+# auctor config — list the repos you want tracked.
+# Copy this file to `auctor.yaml` and edit.
+
+repos:
+  - /Users/felarof01/Workspaces/build/COMPANY_ADMIN/auctor.feat-v0.2
+  # - /Users/felarof01/Workspaces/another-repo
+
+# Optional: skip bots and service accounts (matched against the normalized
+# author name after aliasing).
+exclude_authors:
+  - dependabot[bot]
+  - github-actions[bot]
+  - renovate[bot]
+
+# Optional: map git email addresses (or raw author names) to a canonical
+# display name. Useful when someone commits under multiple addresses.
+aliases: {}
+  # alice@corp.com: Alice
+  # alice@personal.com: Alice
+
+# Scan commits across every branch (default true). Set to false to limit to
+# the repo's default branch only.
+all_branches: true

@@ -1,0 +1,74 @@
+from datetime import date
+
+from auctor.aggregate import aggregate
+from auctor.git_stats import Commit
+
+
+def _commit(author: str, day: date, ins: int, dels: int, is_merge: bool = False) -> Commit:
+    return Commit(
+        repo="r",
+        sha="x",
+        author_name=author,
+        author_email=f"{author.lower()}@x.com",
+        committed_at=day,
+        subject="test",
+        insertions=ins,
+        deletions=dels,
+        is_merge=is_merge,
+    )
+
+
+def test_aggregate_groups_by_author():
+    commits = [
+        _commit("Alice", date(2026, 4, 10), 10, 2),
+        _commit("Alice", date(2026, 4, 11), 5, 1),
+        _commit("Bob", date(2026, 4, 10), 3, 0),
+    ]
+    result = aggregate(commits)
+    assert set(result.keys()) == {"Alice", "Bob"}
+    assert result["Alice"].total_commits == 2
+    assert result["Alice"].total_insertions == 15
+    assert result["Alice"].total_deletions == 3
+    assert result["Alice"].net_loc == 12
+    assert result["Bob"].total_commits == 1
+
+
+def test_aggregate_buckets_by_day():
+    commits = [
+        _commit("Alice", date(2026, 4, 10), 10, 0),
+        _commit("Alice", date(2026, 4, 10), 3, 1),
+        _commit("Alice", date(2026, 4, 11), 7, 0),
+    ]
+    result = aggregate(commits)
+    alice = result["Alice"]
+    day_a = alice.daily[date(2026, 4, 10)]
+    day_b = alice.daily[date(2026, 4, 11)]
+    assert day_a.commits == 2
+    assert day_a.insertions == 13
+    assert day_a.deletions == 1
+    assert day_a.loc == 14
+    assert day_b.commits == 1
+    assert day_b.insertions == 7
+
+
+def test_aggregate_counts_merges_separately():
+    commits = [
+        _commit("Alice", date(2026, 4, 10), 0, 0, is_merge=True),
+        _commit("Alice", date(2026, 4, 10), 5, 0),
+    ]
+    result = aggregate(commits)
+    assert result["Alice"].total_merges == 1
+    assert result["Alice"].total_commits == 2
+
+
+def test_empty_commits_returns_empty_dict():
+    assert aggregate([]) == {}
+
+
+def test_series_zero_fills_missing_days():
+    commits = [_commit("Alice", date(2026, 4, 10), 5, 0)]
+    result = aggregate(commits)
+    series = result["Alice"].series(
+        [date(2026, 4, 9), date(2026, 4, 10), date(2026, 4, 11)]
+    )
+    assert series == [0, 5, 0]

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+.DS_Store
+
+# Local user config — keep paths private; teammates copy from the example.
+auctor.yaml
+
+# Tooling state (omc, etc).
+.omc/
