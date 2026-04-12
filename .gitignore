@@ -79,3 +79,16 @@ packages/*/dist
 
 # Testing temp files
 tmp/
+
+# OMC
+.omc/
+
+# Auctor local config
+auctor.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/

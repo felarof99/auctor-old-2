@@ -1,0 +1,4 @@
+[
+  { "name": "browser-use", "file": "benchmark-browser-use.json" },
+  { "name": "openclaw", "file": "benchmark-openclaw.json" }
+]

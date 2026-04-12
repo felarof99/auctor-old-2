@@ -1,0 +1,29 @@
+# auctor config — list the repos you want tracked.
+# Copy this file to `auctor.yaml` and edit.
+#
+# Place in your project root, or at ~/.auctor/auctor.yaml for global config.
+# auctor searches CWD upward, then ~/.auctor/.
+
+# Repos to track. Absolute paths or ~ paths. Add as many as needed.
+repos:
+  - ~/Workspaces/build/my-company/frontend
+  - ~/Workspaces/build/my-company/backend
+  - ~/Workspaces/build/my-company/mobile-app
+  # - ~/Workspaces/build/my-company/infra
+
+# Skip bots and service accounts (matched after aliasing).
+exclude_authors:
+  - dependabot[bot]
+  - github-actions[bot]
+  - renovate[bot]
+
+# Map git emails/names to canonical display names.
+# Useful when engineers have multiple git identities.
+aliases:
+  # alice@corp.com: Alice Chen
+  # alice@personal.dev: Alice Chen
+  # "Bob S": Bob Smith
+
+# Track all branches (true) or only the default branch (false).
+# Override per-run with --main-only flag.
+all_branches: true

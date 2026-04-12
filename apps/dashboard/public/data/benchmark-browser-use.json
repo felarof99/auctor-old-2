@@ -1,0 +1,512 @@
+{
+  "generated_at": "2026-04-11T21:56:17",
+  "window": {
+    "start": "2026-04-05",
+    "end": "2026-04-11",
+    "days": 7
+  },
+  "engineers": [
+    {
+      "name": "Laith Weinberger",
+      "commits": 7,
+      "merges": 0,
+      "insertions": 215,
+      "deletions": 112,
+      "net_loc": 103,
+      "loc": 327,
+      "score": 1.2963,
+      "active_days": 3,
+      "avg_loc_per_day": 109.0,
+      "avg_commits_per_day": 2.3,
+      "repos": [
+        {
+          "repo": "benchmark-browser-use",
+          "commits": 7,
+          "insertions": 215,
+          "deletions": 112,
+          "loc": 327
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 2,
+          "loc": 9,
+          "insertions": 6,
+          "deletions": 3
+        },
+        "feature": {
+          "commits": 5,
+          "loc": 318,
+          "insertions": 209,
+          "deletions": 109
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 1,
+          "merges": 0,
+          "insertions": 152,
+          "deletions": 58,
+          "loc": 210,
+          "score": 0.5556
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 2,
+          "merges": 0,
+          "insertions": 6,
+          "deletions": 3,
+          "loc": 9,
+          "score": 0.1235
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 4,
+          "merges": 0,
+          "insertions": 57,
+          "deletions": 51,
+          "loc": 108,
+          "score": 0.6173
+        }
+      ]
+    },
+    {
+      "name": "Alezander9",
+      "commits": 3,
+      "merges": 0,
+      "insertions": 76,
+      "deletions": 54,
+      "net_loc": 22,
+      "loc": 130,
+      "score": 0.5556,
+      "active_days": 2,
+      "avg_loc_per_day": 65.0,
+      "avg_commits_per_day": 1.5,
+      "repos": [
+        {
+          "repo": "benchmark-browser-use",
+          "commits": 3,
+          "insertions": 76,
+          "deletions": 54,
+          "loc": 130
+        }
+      ],
+      "by_type": {
+        "feature": {
+          "commits": 3,
+          "loc": 130,
+          "insertions": 76,
+          "deletions": 54
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 2,
+          "merges": 0,
+          "insertions": 68,
+          "deletions": 46,
+          "loc": 114,
+          "score": 0.3704
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 1,
+          "merges": 0,
+          "insertions": 8,
+          "deletions": 8,
+          "loc": 16,
+          "score": 0.1852
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Saurav Panda",
+      "commits": 3,
+      "merges": 1,
+      "insertions": 10,
+      "deletions": 10,
+      "net_loc": 0,
+      "loc": 20,
+      "score": 0.2099,
+      "active_days": 1,
+      "avg_loc_per_day": 20.0,
+      "avg_commits_per_day": 3.0,
+      "repos": [
+        {
+          "repo": "benchmark-browser-use",
+          "commits": 3,
+          "insertions": 10,
+          "deletions": 10,
+          "loc": 20
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 1,
+          "loc": 18,
+          "insertions": 9,
+          "deletions": 9
+        },
+        "ktlo": {
+          "commits": 2,
+          "loc": 2,
+          "insertions": 1,
+          "deletions": 1
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 3,
+          "merges": 1,
+          "insertions": 10,
+          "deletions": 10,
+          "loc": 20,
+          "score": 0.2099
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "name": "laithrw",
+      "commits": 11,
+      "merges": 11,
+      "insertions": 0,
+      "deletions": 0,
+      "net_loc": 0,
+      "loc": 0,
+      "score": 0.679,
+      "active_days": 4,
+      "avg_loc_per_day": 0.0,
+      "avg_commits_per_day": 2.8,
+      "repos": [
+        {
+          "repo": "benchmark-browser-use",
+          "commits": 11,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0
+        }
+      ],
+      "by_type": {
+        "bug": {
+          "commits": 4,
+          "loc": 0,
+          "insertions": 0,
+          "deletions": 0
+        },
+        "feature": {
+          "commits": 7,
+          "loc": 0,
+          "insertions": 0,
+          "deletions": 0
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 1,
+          "merges": 1,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0617
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 2,
+          "merges": 2,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.1235
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 3,
+          "merges": 3,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.1852
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 5,
+          "merges": 5,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.3086
+        }
+      ]
+    },
+    {
+      "name": "Alexander Yue",
+      "commits": 2,
+      "merges": 2,
+      "insertions": 0,
+      "deletions": 0,
+      "net_loc": 0,
+      "loc": 0,
+      "score": 0.1235,
+      "active_days": 2,
+      "avg_loc_per_day": 0.0,
+      "avg_commits_per_day": 1.0,
+      "repos": [
+        {
+          "repo": "benchmark-browser-use",
+          "commits": 2,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0
+        }
+      ],
+      "by_type": {
+        "feature": {
+          "commits": 2,
+          "loc": 0,
+          "insertions": 0,
+          "deletions": 0
+        }
+      },
+      "daily": [
+        {
+          "date": "2026-04-05",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-06",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-07",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-08",
+          "commits": 1,
+          "merges": 1,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0617
+        },
+        {
+          "date": "2026-04-09",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        },
+        {
+          "date": "2026-04-10",
+          "commits": 1,
+          "merges": 1,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0617
+        },
+        {
+          "date": "2026-04-11",
+          "commits": 0,
+          "merges": 0,
+          "insertions": 0,
+          "deletions": 0,
+          "loc": 0,
+          "score": 0.0
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "commits": 26,
+    "merges": 14,
+    "insertions": 301,
+    "deletions": 176,
+    "net_loc": 125,
+    "loc": 477,
+    "score": 2.8642
+  }
+}
